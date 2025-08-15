@@ -1,0 +1,79 @@
+.css-art-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  padding: 2rem;
+  background: #fafafa;
+}
+
+.art-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+  padding: 24px 16px 16px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.art-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 8px 36px rgba(50,50,50,0.18);
+}
+.art-desc {
+  margin-top: 14px;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Sample CSS art: Sun */
+.art.art-sun {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 30% 40%, #ffd600 65%, #ffee58 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 24px 10px #ffef99;
+}
+
+/* Sample CSS art: Mountains */
+.art.art-mountains {
+  position: relative;
+  width: 110px;
+  height: 60px;
+  margin: 0 auto;
+  background: linear-gradient(to top, #8ecae6 60%, transparent 100%);
+}
+.art.art-mountains::before,
+.art.art-mountains::after {
+  content: '';
+  position: absolute;
+  bottom: 0; width: 40px; height: 40px;
+  background: #219ebc;
+  border-radius: 10% 90% 80% 20% / 40% 80% 20% 80%;
+}
+.art.art-mountains::before { left: 0; }
+.art.art-mountains::after  { right: 0; background: #023047; width: 60px; }
+
+/* Sample CSS art: Flower */
+.art.art-flower {
+  position: relative; width: 80px; height: 80px; margin: 0 auto;
+}
+.art.art-flower::before, .art.art-flower::after {
+  content: '';
+  position: absolute; left: 0; top: 0; width: 80px; height: 80px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 15deg, #d7263d 0 20deg, #fccbcb 20deg 40deg
+  );
+  z-index: 0;
+  animation: spin 6s linear infinite;
+}
+.art.art-flower::after {
+  background: radial-gradient(circle, #fff 0 12px, transparent 13px);
+  z-index: 1;
+  animation: none;
+}
+@keyframes spin {
+  to { transform: rotate(1turn);}
+}
